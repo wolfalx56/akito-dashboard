@@ -1,0 +1,13 @@
+services:
+  app:
+    build: ./backend
+    ports:
+      - "8081:8081"
+    volumes:
+      - /var/lib/asterisk/phone-memory:/var/lib/asterisk/phone-memory:ro
+      - /home/alex/akito-scripts:/home/alex/akito-scripts
+      - ./frontend:/app/static:ro
+    env_file: .env
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
